@@ -10,9 +10,25 @@
             --card-bg: #1c1c1e;
             --input-bg: #18181a;
             --text-main: #e0e0e0;
+            --text-strong: #ffffff;
             --text-muted: #8e8e93;
+            --border-color: #2c2c2e;
+            --card-border: #2a2a2e;
             --neon-green: #00ff88;
             --neon-cyan: #00e5ff;
+        }
+
+        [data-theme="light"] {
+            --bg-color: #f4f5f7;
+            --card-bg: #ffffff;
+            --input-bg: #ffffff;
+            --text-main: #1c1c1e;
+            --text-strong: #000000;
+            --text-muted: #636366;
+            --border-color: #d1d1d6;
+            --card-border: #e5e5ea;
+            --neon-green: #00b862;
+            --neon-cyan: #0095b6;
         }
 
         * {
@@ -33,9 +49,18 @@
             align-items: center;
             justify-content: center;
             position: relative;
+            transition: background-color 0.3s ease, color 0.3s ease;
         }
 
-        /* Верхняя панель меню */
+        /* Переключатель темы (слева сверху) */
+        .theme-menu {
+            position: fixed;
+            top: 20px;
+            left: 24px;
+            z-index: 100;
+        }
+
+        /* Верхняя панель меню (справа сверху) */
         .top-menu {
             position: fixed;
             top: 20px;
@@ -46,18 +71,18 @@
         .privacy-btn {
             background-color: var(--card-bg);
             color: var(--text-main);
-            border: 1px solid #2c2c2e;
+            border: 1px solid var(--border-color);
             padding: 10px 18px;
             border-radius: 50px;
             font-size: 0.9rem;
             font-weight: 600;
             cursor: pointer;
-            transition: border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+            transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
         }
 
         .privacy-btn:hover {
             border-color: var(--neon-cyan);
-            color: #ffffff;
+            color: var(--text-strong);
             box-shadow: 0 0 15px rgba(0, 229, 255, 0.25);
         }
 
@@ -81,13 +106,13 @@
 
         .modal-box {
             background-color: var(--card-bg);
-            border: 1px solid #2c2c2e;
+            border: 1px solid var(--border-color);
             border-radius: 18px;
             max-width: 620px;
             width: 100%;
             padding: 28px;
             position: relative;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
             max-height: 85vh;
             overflow-y: auto;
         }
@@ -151,12 +176,12 @@
             width: 100%;
             padding: 16px 24px;
             font-size: 1.1rem;
-            color: #ffffff;
+            color: var(--text-strong);
             background-color: var(--input-bg);
-            border: 2px solid #2c2c2e;
+            border: 2px solid var(--border-color);
             border-radius: 50px;
             outline: none;
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
         }
 
         .search-input::placeholder {
@@ -187,7 +212,7 @@
 
         .card {
             background-color: var(--card-bg);
-            border: 1px solid #2a2a2e;
+            border: 1px solid var(--card-border);
             border-radius: 16px;
             padding: 24px;
             display: flex;
@@ -196,7 +221,8 @@
             animation: fadeIn 0.25s ease;
             transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), 
                         box-shadow 0.3s ease, 
-                        border-color 0.3s ease;
+                        border-color 0.3s ease,
+                        background-color 0.3s ease;
         }
 
         @keyframes fadeIn {
@@ -222,14 +248,14 @@
             height: 60px;
             border-radius: 14px;
             object-fit: cover;
-            background-color: #2c2c2e;
+            background-color: var(--border-color);
             flex-shrink: 0;
         }
 
         .app-title {
             font-size: 1.25rem;
             font-weight: 700;
-            color: #ffffff;
+            color: var(--text-strong);
         }
 
         .app-version {
@@ -276,13 +302,17 @@
             color: var(--text-muted);
             font-size: 1.2rem;
             background-color: var(--card-bg);
-            border: 1px dashed #333;
+            border: 1px dashed var(--border-color);
             border-radius: 16px;
             max-width: 500px;
             margin: 0 auto;
         }
 
         @media (max-width: 480px) {
+            .theme-menu {
+                top: 14px;
+                left: 14px;
+            }
             .top-menu {
                 top: 14px;
                 right: 14px;
@@ -306,6 +336,11 @@
 </head>
 <body>
 
+    <!-- Кнопка переключения темы (в противоположном углу) -->
+    <div class="theme-menu">
+        <button type="button" id="themeBtn" class="privacy-btn">☀️ Светлая тема</button>
+    </div>
+
     <!-- Меню с кнопкой Конфиденциальность -->
     <nav class="top-menu">
         <button type="button" id="privacyBtn" class="privacy-btn">Конфиденциальность</button>
@@ -313,6 +348,7 @@
 
     <!-- Окно с описанием и отказом от ответственности -->
     <div id="privacyModal" class="modal-overlay">
+        <div class="modal-box">
         <div class="modal-box">
             <button type="button" id="closeModal" class="modal-close" aria-label="Закрыть">&times;</button>
             <div class="modal-content">
@@ -343,6 +379,29 @@
     </main>
 
     <script>
+        // Логика переключения темы
+        const themeBtn = document.getElementById('themeBtn');
+        const htmlEl = document.documentElement;
+
+        if (localStorage.getItem('theme') === 'light') {
+            htmlEl.setAttribute('data-theme', 'light');
+            themeBtn.textContent = '🌙 Тёмная тема';
+        }
+
+        themeBtn.addEventListener('click', () => {
+            const isLight = htmlEl.getAttribute('data-theme') === 'light';
+            if (isLight) {
+                htmlEl.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'dark');
+                themeBtn.textContent = '☀️ Светлая тема';
+            } else {
+                htmlEl.setAttribute('data-theme', 'light');
+                localStorage.setItem('theme', 'light');
+                themeBtn.textContent = '🌙 Тёмная тема';
+            }
+        });
+
+        // Логика модального окна
         const privacyBtn = document.getElementById('privacyBtn');
         const privacyModal = document.getElementById('privacyModal');
         const closeModal = document.getElementById('closeModal');
