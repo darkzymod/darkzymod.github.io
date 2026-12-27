@@ -331,3 +331,36 @@
             type="text" 
             id="searchInput" 
             class="search-input" 
+            placeholder="Вбейте что-нибудь из названия приложения, чтобы найти..." 
+            autocomplete="off"
+        >
+        <p class="search-hint">Вбейте что-нибудь из названия приложения, игры или мода, чтобы найти</p>
+    </div>
+
+    <main class="container">
+        <div id="notFound" class="not-found">На сайте этого нет</div>
+        <div class="grid" id="appsGrid"></div>
+    </main>
+
+    <script>
+        const privacyBtn = document.getElementById('privacyBtn');
+        const privacyModal = document.getElementById('privacyModal');
+        const closeModal = document.getElementById('closeModal');
+
+        privacyBtn.addEventListener('click', () => {
+            privacyModal.classList.add('active');
+        });
+
+        closeModal.addEventListener('click', () => {
+            privacyModal.classList.remove('active');
+        });
+
+        privacyModal.addEventListener('click', (e) => {
+            if (e.target === privacyModal) {
+                privacyModal.classList.remove('active');
+            }
+        });
+    </script>
+    <script src="apps.js"></script>
+</body>
+</html>
