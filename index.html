@@ -32,6 +32,99 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            position: relative;
+        }
+
+        /* Верхняя панель меню */
+        .top-menu {
+            position: fixed;
+            top: 20px;
+            right: 24px;
+            z-index: 100;
+        }
+
+        .privacy-btn {
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid #2c2c2e;
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+        }
+
+        .privacy-btn:hover {
+            border-color: var(--neon-cyan);
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.25);
+        }
+
+        /* Модальное окно с текстом */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(5px);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background-color: var(--card-bg);
+            border: 1px solid #2c2c2e;
+            border-radius: 18px;
+            max-width: 620px;
+            width: 100%;
+            padding: 28px;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 18px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.6rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--neon-cyan);
+        }
+
+        .modal-content p {
+            color: var(--text-main);
+            font-size: 0.95rem;
+            margin-bottom: 14px;
+            line-height: 1.6;
+        }
+
+        .modal-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .modal-heading {
+            color: var(--neon-green);
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-top: 6px;
         }
 
         .hero {
@@ -73,6 +166,12 @@
         .search-input:focus {
             border-color: var(--neon-cyan);
             box-shadow: 0 0 20px rgba(0, 229, 255, 0.25);
+        }
+
+        .search-hint {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
         }
 
         .container {
@@ -184,6 +283,14 @@
         }
 
         @media (max-width: 480px) {
+            .top-menu {
+                top: 14px;
+                right: 14px;
+            }
+            .privacy-btn {
+                padding: 8px 14px;
+                font-size: 0.82rem;
+            }
             .grid {
                 grid-template-columns: 1fr;
             }
@@ -191,10 +298,32 @@
                 padding: 14px 20px;
                 font-size: 1rem;
             }
+            .modal-box {
+                padding: 22px 18px;
+            }
         }
     </style>
 </head>
 <body>
+
+    <!-- Меню с кнопкой Конфиденциальность -->
+    <nav class="top-menu">
+        <button type="button" id="privacyBtn" class="privacy-btn">Конфиденциальность</button>
+    </nav>
+
+    <!-- Окно с описанием и отказом от ответственности -->
+    <div id="privacyModal" class="modal-overlay">
+        <div class="modal-box">
+            <button type="button" id="closeModal" class="modal-close" aria-label="Закрыть">&times;</button>
+            <div class="modal-content">
+                <p class="modal-heading">О сайте:</p>
+                <p>Привет! На этом сайте выкладываются бесплатные игры, полезные приложения и интересные моды, которые находятся в интернете. Регистрация не требуется.</p>
+                <p class="modal-heading">Отказ от ответственности и конфиденциальность:</p>
+                <p>1. Ответственность за файлы: Все игры, программы и модификации на этом сайте найдены в открытых источниках в интернете и выложены исключительно для ознакомления. Администрация сайта не является разработчиками этих файлов и не несут ответственности за возможные ошибки, сбои в работе блокировки аккаунтов или потерю данных. Вы скачиваете и устанавливаете любые файлы на свой страх и риск.</p>
+                <p>2. конфиденциальность: Сайт не собирает, не хранит и не передаёт третьим лицам ваши личные данные. Для работы поиска и корректного отображения страниц могут использоваться только стандартные технические файлы cookie вашего браузера.</p>
+            </div>
+        </div>
+    </div>
 
     <div class="hero">
         <h1>Darkzymod</h1>
@@ -202,16 +331,3 @@
             type="text" 
             id="searchInput" 
             class="search-input" 
-            placeholder="Введите название приложения или мода..." 
-            autocomplete="off"
-        >
-    </div>
-
-    <main class="container">
-        <div id="notFound" class="not-found">На сайте этого нет</div>
-        <div class="grid" id="appsGrid"></div>
-    </main>
-
-    <script src="apps.js"></script>
-</body>
-</html>
