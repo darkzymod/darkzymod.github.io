@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Запрещаем индексировать служебные файлы
+Disallow: /*.js$
+Disallow: /*.css$
+
+# Карта сайта
+Sitemap: https://darkzymod.github.io/sitemap.xml
