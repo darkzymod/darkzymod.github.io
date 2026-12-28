@@ -2,17 +2,16 @@
 // БАЗА ПРИЛОЖЕНИЙ И МОДОВ (Добавляйте и редактируйте свои файлы здесь)
 // =========================================================================
 const appsDatabase = [
-
     // ЧТОБЫ ДОБАВИТЬ НОВЫЙ МОД:
-    // Поставьте запятую после закрывающей скобки } выше, скопируйте блок ниже и заполните своими данными:
+    // Скопируйте блок ниже, вставьте его сюда и заполните своими данными:
     /*
-    ,{
+    {
         title: "Название приложения",
         version: "v1.0 • Mod",
         description: "Краткое описание того, что взломано или добавлено.",
         icon: "https://ссылка-на-картинку.png",
         apkUrl: "https://ссылка-на-файл.apk"
-    }
+    },
     */
 ];
 
@@ -24,20 +23,21 @@ const searchInput = document.getElementById('searchInput');
 const appsGrid = document.getElementById('appsGrid');
 const notFound = document.getElementById('notFound');
 
-searchInput.addEventListener('input', function() {
-    const query = this.value.trim().toLowerCase();
-    
+function renderApps(query) {
+    const q = (query || '').trim().toLowerCase();
+
     appsGrid.innerHTML = '';
 
-    if (query === '') {
+    if (q === '') {
         notFound.style.display = 'none';
         return;
     }
 
-    const filteredApps = appsDatabase.filter(app => 
-        app.title.toLowerCase().includes(query) || 
-        app.description.toLowerCase().includes(query)
-    );
+    const filteredApps = appsDatabase.filter(app => {
+        const title = (app.title || '').toLowerCase();
+        const desc = (app.description || '').toLowerCase();
+        return title.includes(q) || desc.includes(q);
+    });
 
     if (filteredApps.length === 0) {
         notFound.style.display = 'block';
@@ -52,16 +52,22 @@ searchInput.addEventListener('input', function() {
         card.innerHTML = `
             <div>
                 <div class="card-header">
-                    <img src="${app.icon}" alt="${app.title}" class="app-icon">
+                    <img src="${app.icon || ''}" alt="${app.title || ''}" class="app-icon">
                     <div>
-                        <h2 class="app-title">${app.title}</h2>
-                        <div class="app-version">${app.version}</div>
+                        <h2 class="app-title">${app.title || ''}</h2>
+                        <div class="app-version">${app.version || ''}</div>
                     </div>
                 </div>
-                <p class="app-desc">${app.description}</p>
+                <p class="app-desc">${app.description || ''}</p>
             </div>
-            <a href="${app.apkUrl}" class="btn-download" download>Скачать APK</a>
+            <a href="${app.apkUrl || '#'}" class="btn-download" download>Скачать APK</a>
         `;
         appsGrid.appendChild(card);
     });
-});
+}
+
+// Дублируем события — на мобильных input может не срабатывать
+searchInput.addEventListener('input', function() { renderApps(this.value); });
+searchInput.addEventListener('change', function() { renderApps(this.value); });
+searchInput.addEventListener('keyup', function() { renderApps(this.value); });
+searchInput.addEventListener('search', function() { renderApps(this.value); });
