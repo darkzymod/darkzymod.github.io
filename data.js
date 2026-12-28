@@ -23,9 +23,9 @@
 
 const appsDatabase = [
     {
-        title: "Пример приложения",
-        version: "v1.0 • Mod",
-        description: "Это пример записи. Замените её на своё приложение или удалите.",
+        title:
+        version: 
+        description:
         icon: "https://via.placeholder.com/60",
         apkUrl: "#"
     },
