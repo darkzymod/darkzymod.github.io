@@ -1,425 +1,426 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Darkzymod — Поиск приложений и модов</title>
-    <style>
-        :root {
-            --bg-color: #121212;
-            --card-bg: #1c1c1e;
-            --input-bg: #18181a;
-            --text-main: #e0e0e0;
-            --text-strong: #ffffff;
-            --text-muted: #8e8e93;
-            --border-color: #2c2c2e;
-            --card-border: #2a2a2e;
-            --neon-green: #00ff88;
-            --neon-cyan: #00e5ff;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Darkzymod — Поиск приложений и модов</title>
+  <style>
+    :root {
+      --bg-color: #121212;
+      --card-bg: #1c1c1e;
+      --input-bg: #18181a;
+      --text-main: #e0e0e0;
+      --text-strong: #ffffff;
+      --text-muted: #8e8e93;
+      --border-color: #2c2c2e;
+      --card-border: #2a2a2e;
+      --neon-green: #00ff88;
+      --neon-cyan: #00e5ff;
+    }
 
-        [data-theme="light"] {
-            --bg-color: #f4f5f7;
-            --card-bg: #ffffff;
-            --input-bg: #ffffff;
-            --text-main: #1c1c1e;
-            --text-strong: #000000;
-            --text-muted: #636366;
-            --border-color: #d1d1d6;
-            --card-border: #e5e5ea;
-            --neon-green: #00b862;
-            --neon-cyan: #0095b6;
-        }
+    [data-theme="light"] {
+      --bg-color: #f4f5f7;
+      --card-bg: #ffffff;
+      --input-bg: #ffffff;
+      --text-main: #1c1c1e;
+      --text-strong: #000000;
+      --text-muted: #636366;
+      --border-color: #d1d1d6;
+      --card-border: #e5e5ea;
+      --neon-green: #00b862;
+      --neon-cyan: #0095b6;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.5;
-            padding: 20px;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
 
-        /* Переключатель темы (слева сверху) */
-        .theme-menu {
-            position: fixed;
-            top: 20px;
-            left: 24px;
-            z-index: 100;
-        }
+    /* Переключатель темы (слева сверху) */
+    .theme-menu {
+      position: fixed;
+      top: 20px;
+      left: 24px;
+      z-index: 100;
+    }
 
-        /* Верхняя панель меню (справа сверху) */
-        .top-menu {
-            position: fixed;
-            top: 20px;
-            right: 24px;
-            z-index: 100;
-        }
+    /* Верхняя панель меню (справа сверху) */
+    .top-menu {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      z-index: 100;
+    }
 
-        .privacy-btn {
-            background-color: var(--card-bg);
-            color: var(--text-main);
-            border: 1px solid var(--border-color);
-            padding: 10px 18px;
-            border-radius: 50px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
-        }
+    .privacy-btn {
+      background-color: var(--card-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 10px 18px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+    }
 
-        .privacy-btn:hover {
-            border-color: var(--neon-cyan);
-            color: var(--text-strong);
-            box-shadow: 0 0 15px rgba(0, 229, 255, 0.25);
-        }
+    .privacy-btn:hover {
+      border-color: var(--neon-cyan);
+      color: var(--text-strong);
+      box-shadow: 0 0 15px rgba(0, 229, 255, 0.25);
+    }
 
-        /* Модальное окно с текстом */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background-color: rgba(0, 0, 0, 0.78);
-            backdrop-filter: blur(5px);
-            z-index: 200;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            animation: fadeIn 0.2s ease;
-        }
+    /* Модальное окно с текстом */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(5px);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: fadeIn 0.2s ease;
+    }
 
-        .modal-overlay.active {
-            display: flex;
-        }
+    .modal-overlay.active {
+      display: flex;
+    }
 
-        .modal-box {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 18px;
-            max-width: 620px;
-            width: 100%;
-            padding: 28px;
-            position: relative;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
-            max-height: 85vh;
-            overflow-y: auto;
-        }
+    .modal-box {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      max-width: 620px;
+      width: 100%;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+      max-height: 85vh;
+      overflow-y: auto;
+    }
 
-        .modal-close {
-            position: absolute;
-            top: 16px;
-            right: 18px;
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            font-size: 1.6rem;
-            line-height: 1;
-            cursor: pointer;
-            transition: color 0.2s ease;
-        }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.6rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
 
-        .modal-close:hover {
-            color: var(--neon-cyan);
-        }
+    .modal-close:hover {
+      color: var(--neon-cyan);
+    }
 
-        .modal-content p {
-            color: var(--text-main);
-            font-size: 0.95rem;
-            margin-bottom: 14px;
-            line-height: 1.6;
-        }
+    .modal-content p {
+      color: var(--text-main);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
 
-        .modal-content p:last-child {
-            margin-bottom: 0;
-        }
+    .modal-content p:last-child {
+      margin-bottom: 0;
+    }
 
-        .modal-heading {
-            color: var(--neon-green);
-            font-weight: 700;
-            font-size: 1.05rem;
-            margin-top: 6px;
-        }
+    .modal-heading {
+      color: var(--neon-green);
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-top: 6px;
+    }
 
-        .hero {
-            width: 100%;
-            max-width: 600px;
-            text-align: center;
-            margin-bottom: 40px;
-        }
+    .hero {
+      width: 100%;
+      max-width: 600px;
+      text-align: center;
+      margin-bottom: 40px;
+    }
 
-        h1 {
-            font-size: clamp(2.5rem, 6vw, 3.8rem);
-            font-weight: 800;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan));
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 30px rgba(0, 255, 136, 0.2);
-            margin-bottom: 24px;
-        }
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 30px rgba(0, 255, 136, 0.2);
+      margin-bottom: 24px;
+    }
 
-        .search-input {
-            width: 100%;
-            padding: 16px 24px;
-            font-size: 1.1rem;
-            color: var(--text-strong);
-            background-color: var(--input-bg);
-            border: 2px solid var(--border-color);
-            border-radius: 50px;
-            outline: none;
-            transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
-        }
+    .search-input {
+      width: 100%;
+      padding: 16px 24px;
+      font-size: 1.1rem;
+      color: var(--text-strong);
+      background-color: var(--input-bg);
+      border: 2px solid var(--border-color);
+      border-radius: 50px;
+      outline: none;
+      transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+    }
 
-        .search-input::placeholder {
-            color: var(--text-muted);
-        }
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
 
-        .search-input:focus {
-            border-color: var(--neon-cyan);
-            box-shadow: 0 0 20px rgba(0, 229, 255, 0.25);
-        }
+    .search-input:focus {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.25);
+    }
 
-        .search-hint {
-            margin-top: 10px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
+    .search-hint {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
 
-        .container {
-            width: 100%;
-            max-width: 1000px;
-        }
+    .container {
+      width: 100%;
+      max-width: 1000px;
+    }
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-            gap: 24px;
-        }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 24px;
+    }
 
-        .card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            animation: fadeIn 0.25s ease;
-            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), 
-                        box-shadow 0.3s ease, 
-                        border-color 0.3s ease,
-                        background-color 0.3s ease;
-        }
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      animation: fadeIn 0.25s ease;
+      transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+    }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
-        .card:hover {
-            transform: translateY(-8px);
-            border-color: var(--neon-cyan);
-            box-shadow: 0 12px 28px rgba(0, 229, 255, 0.15);
-        }
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 12px 28px rgba(0, 229, 255, 0.15);
+    }
 
-        .card-header {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            margin-bottom: 16px;
-        }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
 
-        .app-icon {
-            width: 60px;
-            height: 60px;
-            border-radius: 14px;
-            object-fit: cover;
-            background-color: var(--border-color);
-            flex-shrink: 0;
-        }
+    .app-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      object-fit: cover;
+      background-color: var(--border-color);
+      flex-shrink: 0;
+    }
 
-        .app-title {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--text-strong);
-        }
+    .app-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-strong);
+    }
 
-        .app-version {
-            font-size: 0.8rem;
-            color: var(--neon-green);
-            font-weight: 600;
-            margin-top: 2px;
-        }
+    .app-version {
+      font-size: 0.8rem;
+      color: var(--neon-green);
+      font-weight: 600;
+      margin-top: 2px;
+    }
 
-        .app-desc {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 24px;
-            flex-grow: 1;
-        }
+    .app-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+      flex-grow: 1;
+    }
 
-        .btn-download {
-            display: block;
-            width: 100%;
-            text-align: center;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 1rem;
-            padding: 12px 20px;
-            border-radius: 10px;
-            color: #121212;
-            background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan));
-            transition: opacity 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
-        }
+    .btn-download {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 12px 20px;
+      border-radius: 10px;
+      color: #121212;
+      background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan));
+      transition: opacity 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+    }
 
-        .btn-download:hover {
-            opacity: 0.92;
-            box-shadow: 0 0 18px rgba(0, 255, 136, 0.45);
-        }
+    .btn-download:hover {
+      opacity: 0.92;
+      box-shadow: 0 0 18px rgba(0, 255, 136, 0.45);
+    }
 
-        .btn-download:active {
-            transform: scale(0.98);
-        }
+    .btn-download:active {
+      transform: scale(0.98);
+    }
 
-        .not-found {
-            display: none;
-            text-align: center;
-            padding: 30px;
-            color: var(--text-muted);
-            font-size: 1.2rem;
-            background-color: var(--card-bg);
-            border: 1px dashed var(--border-color);
-            border-radius: 16px;
-            max-width: 500px;
-            margin: 0 auto;
-        }
+    .not-found {
+      display: none;
+      text-align: center;
+      padding: 30px;
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      background-color: var(--card-bg);
+      border: 1px dashed var(--border-color);
+      border-radius: 16px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
 
-        @media (max-width: 480px) {
-            .theme-menu {
-                top: 14px;
-                left: 14px;
-            }
-            .top-menu {
-                top: 14px;
-                right: 14px;
-            }
-            .privacy-btn {
-                padding: 8px 14px;
-                font-size: 0.82rem;
-            }
-            .grid {
-                grid-template-columns: 1fr;
-            }
-            .search-input {
-                padding: 14px 20px;
-                font-size: 1rem;
-            }
-            .modal-box {
-                padding: 22px 18px;
-            }
-        }
-    </style>
+    @media (max-width: 480px) {
+      .theme-menu {
+        top: 14px;
+        left: 14px;
+      }
+      .top-menu {
+        top: 14px;
+        right: 14px;
+      }
+      .privacy-btn {
+        padding: 8px 14px;
+        font-size: 0.82rem;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .search-input {
+        padding: 14px 20px;
+        font-size: 1rem;
+      }
+      .modal-box {
+        padding: 22px 18px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <!-- Кнопка переключения темы (в противоположном углу) -->
-    <div class="theme-menu">
-        <button type="button" id="themeBtn" class="privacy-btn">☀️ Светлая тема</button>
+  <!-- Кнопка переключения темы (в противоположном углу) -->
+  <div class="theme-menu">
+    <button type="button" id="themeBtn" class="privacy-btn">☀️ Светлая тема</button>
+  </div>
+
+  <!-- Меню с кнопкой Конфиденциальность -->
+  <nav class="top-menu">
+    <button type="button" id="privacyBtn" class="privacy-btn">Конфиденциальность</button>
+  </nav>
+
+  <!-- Окно с описанием и отказом от ответственности -->
+  <div id="privacyModal" class="modal-overlay">
+    <div class="modal-box">
+      <button type="button" id="closeModal" class="modal-close" aria-label="Закрыть">&times;</button>
+      <div class="modal-content">
+        <p class="modal-heading">О сайте:</p>
+        <p>Привет! На этом сайте выкладываются бесплатные игры, полезные приложения и интересные моды, которые находятся в интернете. Регистрация не требуется.</p>
+        <p class="modal-heading">Отказ от ответственности и конфиденциальность:</p>
+        <p>1. Ответственность за файлы: Все игры, программы и модификации на этом сайте найдены в открытых источниках в интернете и выложены исключительно для ознакомления. Администрация сайта не является разработчиками этих файлов и не несут ответственности за возможные ошибки, сбои в работе блокировки аккаунтов или потерю данных. Вы скачиваете и устанавливаете любые файлы на свой страх и риск.</p>
+        <p>2. конфиденциальность: Сайт не собирает, не хранит и не передаёт третьим лицам ваши личные данные. Для работы поиска и корректного отображения страниц могут использоваться только стандартные технические файлы cookie вашего браузера.</p>
+      </div>
     </div>
+  </div>
 
-    <!-- Меню с кнопкой Конфиденциальность -->
-    <nav class="top-menu">
-        <button type="button" id="privacyBtn" class="privacy-btn">Конфиденциальность</button>
-    </nav>
+  <div class="hero">
+    <h1>Darkzymod</h1>
+    <input
+      type="text"
+      id="searchInput"
+      class="search-input"
+      placeholder="Вбейте что-нибудь из названия приложения, чтобы найти..."
+      autocomplete="off"
+    >
+    <p class="search-hint">Вбейте что-нибудь из названия приложения, игры или мода, чтобы найти</p>
+  </div>
 
-    <!-- Окно с описанием и отказом от ответственности -->
-    <div id="privacyModal" class="modal-overlay">
-        <div class="modal-box">
-        <div class="modal-box">
-            <button type="button" id="closeModal" class="modal-close" aria-label="Закрыть">&times;</button>
-            <div class="modal-content">
-                <p class="modal-heading">О сайте:</p>
-                <p>Привет! На этом сайте выкладываются бесплатные игры, полезные приложения и интересные моды, которые находятся в интернете. Регистрация не требуется.</p>
-                <p class="modal-heading">Отказ от ответственности и конфиденциальность:</p>
-                <p>1. Ответственность за файлы: Все игры, программы и модификации на этом сайте найдены в открытых источниках в интернете и выложены исключительно для ознакомления. Администрация сайта не является разработчиками этих файлов и не несут ответственности за возможные ошибки, сбои в работе блокировки аккаунтов или потерю данных. Вы скачиваете и устанавливаете любые файлы на свой страх и риск.</p>
-                <p>2. конфиденциальность: Сайт не собирает, не хранит и не передаёт третьим лицам ваши личные данные. Для работы поиска и корректного отображения страниц могут использоваться только стандартные технические файлы cookie вашего браузера.</p>
-            </div>
-        </div>
-    </div>
+  <main class="container">
+    <div id="notFound" class="not-found">На сайте этого нет</div>
+    <div class="grid" id="appsGrid"></div>
+  </main>
 
-    <div class="hero">
-        <h1>Darkzymod</h1>
-        <input 
-            type="text" 
-            id="searchInput" 
-            class="search-input" 
-            placeholder="Вбейте что-нибудь из названия приложения, чтобы найти..." 
-            autocomplete="off"
-        >
-        <p class="search-hint">Вбейте что-нибудь из названия приложения, игры или мода, чтобы найти</p>
-    </div>
+  <script>
+    // Логика переключения темы
+    const themeBtn = document.getElementById('themeBtn');
+    const htmlEl = document.documentElement;
+    if (localStorage.getItem('theme') === 'light') {
+      htmlEl.setAttribute('data-theme', 'light');
+      themeBtn.textContent = '🌙 Тёмная тема';
+    }
 
-    <main class="container">
-        <div id="notFound" class="not-found">На сайте этого нет</div>
-        <div class="grid" id="appsGrid"></div>
-    </main>
+    themeBtn.addEventListener('click', () => {
+      const isLight = htmlEl.getAttribute('data-theme') === 'light';
+      if (isLight) {
+        htmlEl.removeAttribute('data-theme');
+        localStorage.setItem('theme', 'dark');
+        themeBtn.textContent = '☀️ Светлая тема';
+      } else {
+        htmlEl.setAttribute('data-theme', 'light');
+        localStorage.setItem('theme', 'light');
+        themeBtn.textContent = '🌙 Тёмная тема';
+      }
+    });
 
-    <script>
-        // Логика переключения темы
-        const themeBtn = document.getElementById('themeBtn');
-        const htmlEl = document.documentElement;
+    // Логика модального окна
+    const privacyBtn = document.getElementById('privacyBtn');
+    const privacyModal = document.getElementById('privacyModal');
+    const closeModal = document.getElementById('closeModal');
 
-        if (localStorage.getItem('theme') === 'light') {
-            htmlEl.setAttribute('data-theme', 'light');
-            themeBtn.textContent = '🌙 Тёмная тема';
-        }
+    privacyBtn.addEventListener('click', () => {
+      privacyModal.classList.add('active');
+    });
 
-        themeBtn.addEventListener('click', () => {
-            const isLight = htmlEl.getAttribute('data-theme') === 'light';
-            if (isLight) {
-                htmlEl.removeAttribute('data-theme');
-                localStorage.setItem('theme', 'dark');
-                themeBtn.textContent = '☀️ Светлая тема';
-            } else {
-                htmlEl.setAttribute('data-theme', 'light');
-                localStorage.setItem('theme', 'light');
-                themeBtn.textContent = '🌙 Тёмная тема';
-            }
-        });
+    closeModal.addEventListener('click', () => {
+      privacyModal.classList.remove('active');
+    });
 
-        // Логика модального окна
-        const privacyBtn = document.getElementById('privacyBtn');
-        const privacyModal = document.getElementById('privacyModal');
-        const closeModal = document.getElementById('closeModal');
-
-        privacyBtn.addEventListener('click', () => {
-            privacyModal.classList.add('active');
-        });
-
-        closeModal.addEventListener('click', () => {
-            privacyModal.classList.remove('active');
-        });
-
-        privacyModal.addEventListener('click', (e) => {
-            if (e.target === privacyModal) {
-                privacyModal.classList.remove('active');
-            }
-        });
-    </script>
-    <script src="apps.js"></script>
+    privacyModal.addEventListener('click', (e) => {
+      if (e.target === privacyModal) {
+        privacyModal.classList.remove('active');
+      }
+    });
+  </script>
+  <script src="apps.js"></script>
 </body>
 </html>
