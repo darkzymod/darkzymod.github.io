@@ -23,10 +23,6 @@
 
 const appsDatabase = [
     {
-        title:
-        version: 
-        description:
-        icon: "https://via.placeholder.com/60",
-        apkUrl: "#"
+        
     },
 ];
